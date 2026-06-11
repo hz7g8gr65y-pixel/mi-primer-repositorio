@@ -1,0 +1,42 @@
+# 1. Definición de las carreras disponibles
+carreras: tuple[str, ...] = ("Ingeniería de Software", "Contabilidad", "Derecho")
+
+personas_datos = [
+    ("Juan", "Perez", 38, 0),
+    ("Pablo", "Medina", 30, 1),
+    ("Maria", "Gomez", 22, 2),
+    ("Pedro", "Rosario", 25, 0),
+    ("Ana", "Martinez", 30, 1)
+]
+
+# Listas 
+personas: list[tuple[str, str, int, int]] = []
+estudiantes: list[dict[str, str | int]] = []
+
+# Ciclo principal para procesar a las 5 personas
+for i in range(5): 
+    nombre = personas_datos[i][0]
+    apellido = personas_datos[i][1]
+    edad = personas_datos[i][2]
+    idx_carrera = personas_datos[i][3]
+   
+    nombre_carrera = carreras[idx_carrera]
+    personas.append((nombre, apellido, edad, idx_carrera))
+
+    # Diccionario 
+    estudiante = {
+        "nombre": nombre,
+        "apellido": apellido,
+        "edad": edad,
+        "carrera": nombre_carrera
+    } 
+    
+    # Agrega el estudiante actual a la lista
+    estudiantes.append(estudiante)
+
+# Recorrer la lista de estudiantes y mostrar resultados 
+print("\n--- RESULTADO EN PANTALLA ---")
+for est in estudiantes:
+
+    if est['nombre'] == "Juan" and est['apellido'] == "Perez":
+        print(f"{est['nombre']} {est['apellido']} tiene {est['edad']} años y estudia {est['carrera']}")
